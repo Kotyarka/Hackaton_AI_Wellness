@@ -1,0 +1,144 @@
+{% extends "base.html" %}
+
+{% block title %}Вход - WeightLoss Helper{% endblock %}
+
+{% block content %}
+<div class="min-h-screen flex items-center justify-center py-12 px-4">
+    <div class="max-w-md w-full space-y-8">
+        <!-- Логотип -->
+        <div class="text-center">
+            <div class="text-6xl mb-4">🍏</div>
+            <h2 class="text-3xl font-bold text-gray-800">WeightLoss Helper</h2>
+            <p class="text-gray-600 mt-2">Ваш персональный помощник для ЗОЖ</p>
+        </div>
+
+        <!-- Карточка -->
+        <div class="bg-white rounded-2xl shadow-xl p-8">
+            <!-- Вкладки -->
+            <div class="flex mb-6 border-b">
+                <button onclick="showTab('login')" id="login-tab" class="flex-1 py-3 text-center font-semibold text-green-600 border-b-2 border-green-600">
+                    <i class="fas fa-sign-in-alt mr-2"></i>Вход
+                </button>
+                <button onclick="showTab('register')" id="register-tab" class="flex-1 py-3 text-center font-semibold text-gray-400">
+                    <i class="fas fa-user-plus mr-2"></i>Регистрация
+                </button>
+            </div>
+
+            <!-- Форма входа -->
+            <form id="login-form" method="POST" class="space-y-4">
+                <input type="hidden" name="action" value="login">
+
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Никнейм</label>
+                    <div class="relative">
+                        <span class="absolute left-3 top-3 text-gray-400"><i class="fas fa-user"></i></span>
+                        <input type="text" name="username" required class="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Пароль</label>
+                    <div class="relative">
+                        <span class="absolute left-3 top-3 text-gray-400"><i class="fas fa-lock"></i></span>
+                        <input type="password" name="password" required class="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent">
+                    </div>
+                </div>
+
+                <button type="submit" class="w-full bg-gradient-to-r from-green-500 to-green-600 text-white py-3 rounded-lg font-semibold hover:from-green-600 hover:to-green-700 transition transform hover:scale-105">
+                    <i class="fas fa-sign-in-alt mr-2"></i>Войти
+                </button>
+            </form>
+
+            <!-- Форма регистрации -->
+            <form id="register-form" method="POST" class="space-y-4 hidden">
+                <input type="hidden" name="action" value="register">
+
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Никнейм</label>
+                    <input type="text" name="reg_username" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500">
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Email</label>
+                    <input type="email" name="reg_email" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500">
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Пароль</label>
+                    <input type="password" name="reg_password" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500">
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Дневная норма калорий</label>
+                    <input type="number" name="reg_calorie_limit" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500">
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Тип диеты</label>
+                    <div class="grid grid-cols-2 gap-2">
+                        <label class="cursor-pointer">
+                            <input type="radio" name="diet_type" value="low_cal" checked class="hidden peer">
+                            <div class="p-3 border rounded-lg text-center peer-checked:bg-green-100 peer-checked:border-green-500 hover:bg-gray-50">
+                                <div class="text-2xl">🥗</div>
+                                <div class="text-sm">Низкокалорийная</div>
+                            </div>
+                        </label>
+                        <label class="cursor-pointer">
+                            <input type="radio" name="diet_type" value="gluten_free" class="hidden peer">
+                            <div class="p-3 border rounded-lg text-center peer-checked:bg-green-100 peer-checked:border-green-500 hover:bg-gray-50">
+                                <div class="text-2xl">🌾</div>
+                                <div class="text-sm">Безглютеновая</div>
+                            </div>
+                        </label>
+                        <label class="cursor-pointer">
+                            <input type="radio" name="diet_type" value="vegetarian" class="hidden peer">
+                            <div class="p-3 border rounded-lg text-center peer-checked:bg-green-100 peer-checked:border-green-500 hover:bg-gray-50">
+                                <div class="text-2xl">🥬</div>
+                                <div class="text-sm">Вегетарианская</div>
+                            </div>
+                        </label>
+                        <label class="cursor-pointer">
+                            <input type="radio" name="diet_type" value="religious" class="hidden peer">
+                            <div class="p-3 border rounded-lg text-center peer-checked:bg-green-100 peer-checked:border-green-500 hover:bg-gray-50">
+                                <div class="text-2xl">🙏</div>
+                                <div class="text-sm">Религиозная</div>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <button type="submit" class="w-full bg-gradient-to-r from-blue-500 to-blue-600 text-white py-3 rounded-lg font-semibold hover:from-blue-600 hover:to-blue-700 transition transform hover:scale-105">
+                    <i class="fas fa-user-plus mr-2"></i>Зарегистрироваться
+                </button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+function showTab(tab) {
+    const loginForm = document.getElementById('login-form');
+    const registerForm = document.getElementById('register-form');
+    const loginTab = document.getElementById('login-tab');
+    const registerTab = document.getElementById('register-tab');
+
+    if (tab === 'login') {
+        loginForm.classList.remove('hidden');
+        registerForm.classList.add('hidden');
+        loginTab.classList.add('text-green-600', 'border-green-600', 'border-b-2');
+        loginTab.classList.remove('text-gray-400');
+        registerTab.classList.remove('text-green-600', 'border-green-600', 'border-b-2');
+        registerTab.classList.add('text-gray-400');
+    } else {
+        loginForm.classList.add('hidden');
+        registerForm.classList.remove('hidden');
+        registerTab.classList.add('text-green-600', 'border-green-600', 'border-b-2');
+        registerTab.classList.remove('text-gray-400');
+        loginTab.classList.remove('text-green-600', 'border-green-600', 'border-b-2');
+        loginTab.classList.add('text-gray-400');
+    }
+}
+</script>
+{% endblock %}

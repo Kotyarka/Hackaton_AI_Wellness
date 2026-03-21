@@ -1,0 +1,86 @@
+{
+  "1": {
+    "email": "1@mail.ru",
+    "password_hash": "scrypt:32768:8:1$SNrYRYN9g6bSPMdy$795bb0e6cf1472a221fdc3a716f8b0fbbd4ebbc2c6bda185bd22b568a56c4c695b58a874378312037f79e44fa867fbdfc3fe6e5958803b58a2b40d61e8b8dc44",
+    "calorie_limit": 1900,
+    "diet_type": "low_cal",
+    "history": [
+      {
+        "date": "2026-03-21",
+        "meals": [
+          {
+            "name": "хадыжи 0.3",
+            "calories": 240
+          }
+        ]
+      }
+    ],
+    "streak": 1,
+    "checkins": [
+      {
+        "date": "2026-03-21",
+        "stress": 1,
+        "satisfaction": 6
+      }
+    ],
+    "news_posts": []
+  },
+  "2": {
+    "email": "2@mail.ru",
+    "password_hash": "scrypt:32768:8:1$wy3OidH4tMUig9I6$20a7a8f6182502b330ae4573aeba23d5321e0ed178d120d64354c994e1789c7c4f57c4655f689d2aef1962c2b3eb658cc93a61de8de6110a4708a0d047ac5b42",
+    "calorie_limit": 1900,
+    "diet_type": "vegetarian",
+    "history": [],
+    "streak": 0,
+    "checkins": [],
+    "news_posts": []
+  },
+  "3": {
+    "email": "asd@mail.ru",
+    "password_hash": "scrypt:32768:8:1$CgTSmQRyK29883YD$12d6afe0716524c4f644c835f09fac35fedd467b0b3b36139a22ac8bd1be7ad14d890fa7ca7be929cfdfbef3ecba67a340c5fe40c0ae0c2a3d943f13db270a0e",
+    "calorie_limit": 1400,
+    "diet_type": "religious",
+    "history": [],
+    "streak": 0,
+    "checkins": [],
+    "news_posts": []
+  },
+  "4": {
+    "email": "4@mail.ru",
+    "password_hash": "scrypt:32768:8:1$kyY9sVoLZcqJLlLS$a8df0510490cbd3d5a7033c24bf7b01656d67952ecc142a3518ddd6e4e653baf1e0bf416c1b53756495ca68d977662f83d798a8f0a512ea47a543294607b9166",
+    "calorie_limit": 1400,
+    "diet_type": "religious",
+    "history": [
+      {
+        "date": "2026-03-21",
+        "meals": [
+          {
+            "name": "Постные щи с капустой",
+            "calories": 340
+          },
+          {
+            "name": "Компот из брусники",
+            "calories": 120
+          },
+          {
+            "name": "Пирожки с рыбой",
+            "calories": 220
+          },
+          {
+            "name": "Варёный картофель с луком",
+            "calories": 370
+          }
+        ]
+      }
+    ],
+    "streak": 1,
+    "checkins": [
+      {
+        "date": "2026-03-21",
+        "stress": 5,
+        "satisfaction": 8
+      }
+    ],
+    "news_posts": []
+  }
+}
