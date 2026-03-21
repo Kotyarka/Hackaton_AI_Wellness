@@ -1,9 +1,9 @@
-package com.example.socialapp.ui.viewmodels
+package com.example.social.ui.viewmodels
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.socialapp.data.models.ChatMessage
-import com.example.socialapp.data.models.Event
+import com.example.social.data.models.ChatMessage
+import com.example.social.data.models.Event
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -24,7 +24,7 @@ class ChatViewModel : ViewModel() {
     private fun loadMessages() {
         // В реальном приложении здесь была бы загрузка из базы данных
         _messages.value = listOf(
-            ChatMessage(sender = "Система", message = "Добро пожаловать в чат мероприятия!"),
+            ChatMessage(sender = "Система", message = "Добро пожаловать в чат мероприятия! ${currentEvent?.name ?: ""}"),
             ChatMessage(sender = "Организатор", message = "Встречаемся на поле в 18:00")
         )
     }

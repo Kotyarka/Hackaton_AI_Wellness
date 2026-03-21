@@ -1,19 +1,17 @@
-package com.example.socialapp.ui.navigation
+package com.example.social.ui.navigation
 
-import androidx.compose.material3.DrawerValue
-import androidx.compose.material3.rememberDrawerState
-import androidx.compose.runtime.rememberCoroutineScope
-import androidx.navigation.NavController
-import androidx.navigation.NavGraphBuilder
-import androidx.navigation.compose.NavHost
-import androidx.navigation.compose.composable
-import androidx.navigation.compose.rememberNavController
-import com.example.socialapp.ui.screens.*
-import com.example.socialapp.ui.viewmodels.ChatViewModel
-import com.example.socialapp.ui.viewmodels.EventsViewModel
-import com.example.socialapp.ui.viewmodels.SocialViewModel
+import androidx.compose.material3.DrawerState
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.runtime.Composable
 import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.navigation.NavHostController
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import com.example.social.ui.screens.*
+import com.example.social.ui.viewmodels.ChatViewModel
+import com.example.social.ui.viewmodels.EventsViewModel
+import com.example.social.ui.viewmodels.SocialViewModel
+import kotlinx.coroutines.CoroutineScope
 
 sealed class Screen(val route: String) {
     object Profile : Screen("profile")
@@ -25,16 +23,16 @@ sealed class Screen(val route: String) {
     }
 }
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun NavGraph(
-    navController: NavController = rememberNavController(),
+    navController: NavHostController,
+    drawerState: DrawerState,
+    scope: CoroutineScope,
     socialViewModel: SocialViewModel = viewModel(),
     eventsViewModel: EventsViewModel = viewModel(),
     chatViewModel: ChatViewModel = viewModel()
 ) {
-    val drawerState = rememberDrawerState(initialValue = DrawerValue.Closed)
-    val scope = rememberCoroutineScope()
-
     NavHost(
         navController = navController,
         startDestination = Screen.Profile.route

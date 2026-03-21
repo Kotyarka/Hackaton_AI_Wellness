@@ -1,4 +1,4 @@
-package com.example.socialapp.ui.screens
+package com.example.social.ui.screens
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
@@ -11,11 +11,14 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
-import com.example.socialapp.data.models.Comment
-import com.example.socialapp.data.models.Post
-import com.example.socialapp.ui.viewmodels.SocialViewModel
+import com.example.social.data.models.Comment
+import com.example.social.data.models.Post
+import com.example.social.ui.viewmodels.SocialViewModel
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
+import java.text.SimpleDateFormat
+import java.util.*
+import androidx.navigation.NavHostController
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -23,7 +26,7 @@ fun SocialScreen(
     drawerState: DrawerState,
     scope: CoroutineScope,
     socialViewModel: SocialViewModel,
-    navController: NavController
+    navController: NavHostController
 ) {
     var selectedTab by remember { mutableStateOf(0) }
     var showCreatePostDialog by remember { mutableStateOf(false) }
@@ -155,10 +158,8 @@ fun PostCard(
                     style = MaterialTheme.typography.titleMedium
                 )
                 Text(
-                    text = androidx.compose.text.buildAnnotatedString {
-                        append(java.text.SimpleDateFormat("dd.MM HH:mm", java.util.Locale.getDefault())
-                            .format(java.util.Date(post.timestamp)))
-                    },
+                    text = SimpleDateFormat("dd.MM HH:mm", Locale.getDefault())
+                        .format(Date(post.timestamp)),
                     style = MaterialTheme.typography.bodySmall
                 )
             }
@@ -221,7 +222,7 @@ fun PostCard(
 }
 
 @Composable
-fun CommentItem(comment: com.example.socialapp.data.models.Comment) {
+fun CommentItem(comment: Comment) {  // Remove the package reference
     Row {
         Text(
             text = comment.author,

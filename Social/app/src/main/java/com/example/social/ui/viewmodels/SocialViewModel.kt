@@ -1,10 +1,11 @@
-package com.example.socialapp.ui.viewmodels
+package com.example.social.ui.viewmodels
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.socialapp.data.models.Comment
-import com.example.socialapp.data.models.Post
-import com.example.socialapp.utils.SampleData
+import com.example.social.data.models.Comment
+import com.example.social.data.models.Post
+import com.example.social.data.models.News
+import com.example.social.utils.SampleData
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow

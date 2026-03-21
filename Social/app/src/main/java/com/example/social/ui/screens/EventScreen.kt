@@ -1,4 +1,4 @@
-package com.example.socialapp.ui.screens
+package com.example.social.ui.screens
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
@@ -11,12 +11,13 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
-import com.example.socialapp.data.models.Event
-import com.example.socialapp.ui.navigation.Screen
-import com.example.socialapp.ui.viewmodels.ChatViewModel
-import com.example.socialapp.ui.viewmodels.EventsViewModel
+import com.example.social.data.models.Event
+import com.example.social.ui.navigation.Screen
+import com.example.social.ui.viewmodels.ChatViewModel
+import com.example.social.ui.viewmodels.EventsViewModel
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
+import androidx.navigation.NavHostController
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -24,7 +25,7 @@ fun EventsScreen(
     drawerState: DrawerState,
     scope: CoroutineScope,
     eventsViewModel: EventsViewModel,
-    navController: NavController,
+    navController: NavHostController,
     chatViewModel: ChatViewModel
 ) {
     val userEvents by eventsViewModel.userEvents.collectAsState()

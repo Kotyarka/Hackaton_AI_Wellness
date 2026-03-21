@@ -1,6 +1,6 @@
-package com.example.socialapp.utils
+package com.example.social.utils
 
-import com.example.socialapp.data.models.*
+import com.example.social.data.models.*
 
 object SampleData {
 

@@ -1,4 +1,4 @@
-package com.example.socialapp.data.models
+package com.example.social.data.models
 
 data class ChatMessage(
     val id: String = "",
